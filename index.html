@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>عيد ميلاد ياسمين ١٧</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff7fa;--bg2:#ffe2ec;--ink:#5a2a3c;--rose:#e8799f;--pink:#ffc2d4;--soft:#8a5a6c;--card:rgba(255,255,255,.92);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#fff7fa;--bg2:#ffe2ec;--ink:#5a2a3c}}
+:root[data-theme="dark"]{--bg:#fff7fa;--bg2:#ffe2ec;--ink:#5a2a3c}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:linear-gradient(180deg,var(--bg),var(--bg2));background-attachment:fixed;color:var(--ink);font-family:'Amiri','Geeza Pro',serif;text-align:center;overflow-x:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+main{max-width:560px;margin:0 auto;padding:28px 22px 60px;position:relative;z-index:2}
+.stage{display:none}
+.stage.on{display:block;animation:in .9s ease both}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+#intro.on{min-height:80vh;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.gift{font-size:5.5rem;line-height:1;animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px) rotate(-4deg)}}
+h1{font-family:'Tajawal',sans-serif;font-weight:700;font-size:clamp(2rem,8.5vw,3.1rem);line-height:1.3;margin:.2em 0 0;color:var(--rose)}
+.lead{font-size:1.6rem;margin:.6em 0 0}
+.sub{font-size:1.25rem;color:var(--soft);margin:.3em 0 0}
+.age{font-family:'Tajawal',sans-serif;font-size:clamp(5rem,26vw,8rem);font-weight:700;line-height:1;margin:.1em 0;color:var(--rose)}
+.cake{margin:10px auto 0;width:230px;cursor:pointer;-webkit-tap-highlight-color:transparent;overflow:visible}
+.cake.wob{animation:wob .6s ease .2s}
+@keyframes wob{25%{transform:rotate(-2deg)}60%{transform:rotate(1.5deg)}}
+#flameG{transform-box:fill-box;transform-origin:50% 100%;animation:fl 1.1s ease-in-out infinite alternate}
+@keyframes fl{from{transform:scale(1) rotate(-3deg)}to{transform:scale(1.1,1.2) rotate(3deg)}}
+#flameG.out{animation:out 1s ease-in forwards}
+@keyframes out{0%{transform:scale(1)}20%{transform:translateX(-6px) scale(1.3,.8) skewX(18deg)}50%{transform:translateX(-12px) scale(.7,.45) skewX(30deg);opacity:.9}100%{transform:translateX(-16px) scale(0);opacity:0}}
+.glow{animation:gl 1.1s ease-in-out infinite alternate}
+.glow.out{animation:none;opacity:0;transition:opacity .5s}
+@keyframes gl{from{opacity:.35}to{opacity:.6}}
+.smoke{opacity:0}
+.smoke.go{animation:sm 2.2s ease-out forwards}
+@keyframes sm{0%{opacity:0;transform:translate(0,0) scale(.4)}20%{opacity:.7}100%{opacity:0;transform:translate(-14px,-70px) scale(2.2)}}
+.wind{opacity:0;stroke:#e8799f;stroke-width:3;stroke-linecap:round;fill:none}
+.wind.go{animation:wd .8s ease-out forwards}
+@keyframes wd{0%{opacity:0;transform:translateX(30px)}30%{opacity:.8}100%{opacity:0;transform:translateX(-10px)}}
+button{font:700 1.25rem 'Tajawal',sans-serif;background:var(--pink);color:var(--ink);border:0;border-radius:999px;padding:.7em 1.7em;margin-top:22px;cursor:pointer;box-shadow:0 6px 18px rgba(232,121,159,.3)}
+button:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+.hint{color:var(--soft);font-size:1.2rem;margin-top:10px;min-height:1.7em}
+.wish{height:3rem;margin:6px 0 -6px;font-family:'Tajawal',sans-serif;font-weight:700;font-size:1.5rem;color:var(--rose);opacity:0;transform:translateY(70px) scale(.5);filter:blur(6px)}
+.wish.show{animation:wish 2.4s ease-out forwards}
+@keyframes wish{0%{opacity:0;transform:translateY(70px) scale(.5);filter:blur(6px)}35%{opacity:.6;transform:translateY(40px) scale(.8);filter:blur(3px)}100%{opacity:1;transform:none;filter:none}}
+#letter{display:none;margin-top:30px;padding:28px 22px;border:1px solid rgba(232,121,159,.35);border-radius:24px;background:var(--card);box-shadow:0 10px 30px rgba(232,121,159,.18);text-align:right}
+#letter.show{display:block;animation:in 1s ease both}
+#letter h2{font-family:'Tajawal',sans-serif;color:var(--rose);margin:0 0 .5em;font-size:1.8rem}
+#text{font-size:1.4rem;line-height:2;white-space:pre-wrap;min-height:10em}
+.sign{margin-top:1em;color:var(--rose);font-size:1.5rem;text-align:left}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.wish.show{opacity:1;transform:none;filter:none}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<main>
+
+  <section class="stage on" id="intro">
+    <div class="gift" aria-hidden="true">🎁</div>
+    <p class="lead">ياسمين...</p>
+    <p class="sub">جهزت لك شي صغير اليوم 🤍</p>
+    <button id="open">افتحيه</button>
+  </section>
+
+  <section class="stage" id="main">
+    <p class="sub">كل عام وأنتِ أجمل ياسمين</p>
+    <h1>عيد ميلاد سعيد</h1>
+    <div class="age" aria-label="سبعة عشر">١٧</div>
+
+    <div class="wish" id="wish">أمنيتك نحققها مع بعض 🤎</div>
+    <svg class="cake" id="cake" viewBox="0 0 230 210" role="button" tabindex="0" aria-label="الكيكة">
+      <circle class="glow" id="glow" cx="115" cy="36" r="26" fill="#ffe2a8"/>
+      <g id="flameG">
+        <path d="M115 22c-9 11-9 20 0 27 9-7 9-16 0-27z" fill="#ffb347"/>
+        <path d="M115 33c-4 6-4 11 0 15 4-4 4-9 0-15z" fill="#fff6e0"/>
+      </g>
+      <circle class="smoke" cx="115" cy="40" r="7" fill="#c9a7b5"/>
+      <circle class="smoke" cx="112" cy="40" r="5" fill="#d9bcc8" style="animation-delay:.25s"/>
+      <circle class="smoke" cx="118" cy="40" r="6" fill="#c9a7b5" style="animation-delay:.5s"/>
+      <path class="wind" d="M215 36h-55"/><path class="wind" d="M205 48h-45" style="animation-delay:.1s"/><path class="wind" d="M212 24h-48" style="animation-delay:.2s"/>
+      <rect x="110" y="48" width="10" height="36" rx="4" fill="#f6a9bd"/>
+      <rect x="45" y="84" width="140" height="42" rx="10" fill="#fff"/>
+      <path d="M45 98q12 16 24 0t24 0 24 0 24 0 24 0 24 0v-4a10 10 0 0 0-10-10H55a10 10 0 0 0-10 10z" fill="#ffc2d4"/>
+      <rect x="25" y="126" width="180" height="56" rx="12" fill="#ffc2d4"/>
+      <path d="M25 140q15 16 30 0t30 0 30 0 30 0 30 0 30 0v-2" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+      <rect x="12" y="180" width="206" height="12" rx="6" fill="#e8799f"/>
+    </svg>
+    <div class="hint" id="hint">تمني أمنية، وبعدين انفخي الشمعة 🤍</div>
+    <button id="btn">انفخي الشمعة</button>
+
+    <section id="letter" aria-live="polite">
+      <h2>إلى ياسمين</h2>
+      <div id="text"></div>
+      <div class="sign">- جميل</div>
+    </section>
+  </section>
+
+</main>
+<script>
+/* ✏️ نص الرسالة */
+const MESSAGE = `اليوم صرتي 17. والدنيا كلها توقف عشانك.
+
+حبيبة قلبي، وجودك في حياتي يخلي كل أيامي أجمل، أتمنى نبقى على طول.
+
+ادعي لك السنة هذي تحققي كل اللي تحلمي فيه، وتكون أحلى من اللي قبلها، وتضحكي فيها من كل قلبك.
+
+راح أبقى جنبك دايمًا، وقت فرحك وزعلك ووقت ما تحتاجيني.
+
+كل عام وأنتِ بخير، وكل عام وانتي لي.`;
+
+const $=id=>document.getElementById(id);
+const cv=$('c'),ctx=cv.getContext('2d');
+let W,H,P=[];
+const size=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight};size();addEventListener('resize',size);
+const cols=['#ffb8cd','#ffd6e2','#ffffff','#f5a0bb'];
+const mk=(x,y,burst)=>({x,y,burst,vx:burst?(Math.random()-.5)*8:(Math.random()-.5)*.4,vy:burst?-Math.random()*8-2:Math.random()*.5+.3,
+  r:burst?Math.random()*5+5:Math.random()*3+4,a:Math.random()*6.28,va:(Math.random()-.5)*.08,c:cols[Math.random()*4|0],life:1});
+function bloom(p){
+  ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.a);ctx.globalAlpha=Math.max(0,p.life)*(p.burst?.9:.45);
+  ctx.fillStyle=p.c;ctx.strokeStyle='rgba(232,121,159,.35)';ctx.lineWidth=.8;
+  for(let i=0;i<5;i++){ctx.rotate(1.2566);ctx.beginPath();ctx.ellipse(0,-p.r*.8,p.r*.42,p.r*.9,0,0,6.283);ctx.fill();ctx.stroke()}
+  ctx.fillStyle='#ffd98a';ctx.beginPath();ctx.arc(0,0,p.r*.22,0,6.283);ctx.fill();ctx.restore()
+}
+let calm=false; // after the letter opens, no more falling petals
+(function loop(){
+  ctx.clearRect(0,0,W,H);
+  if(!calm&&Math.random()<.015&&P.length<12)P.push(mk(Math.random()*W,-10,false));
+  P=P.filter(p=>p.y<H+20&&p.life>0);
+  for(const p of P){
+    p.x+=p.vx+Math.sin(p.y/45)*.3;p.y+=p.vy;p.a+=p.va;
+    if(p.burst){p.vy+=.15;p.vx*=.99;p.life-=.012}
+    bloom(p)}
+  requestAnimationFrame(loop)
+})();
+const burst=()=>{for(let i=0;i<45;i++)P.push(mk(W/2,H*.4,true))};
+
+$('open').onclick=()=>{
+  $('intro').classList.remove('on');$('main').classList.add('on');
+  window.scrollTo(0,0);
+};
+
+let done=false;
+function blow(){
+  if(done)return;done=true;
+  $('btn').style.display='none';
+  $('hint').textContent='';
+  $('cake').classList.add('wob');
+  $('flameG').classList.add('out');$('glow').classList.add('out');
+  document.querySelectorAll('.wind,.smoke').forEach(e=>e.classList.add('go'));
+  setTimeout(()=>$('wish').classList.add('show'),600);
+  setTimeout(burst,1800);
+  setTimeout(()=>{
+    calm=true;
+    const L=$('letter');L.classList.add('show');
+    L.scrollIntoView({behavior:'smooth',block:'start'});
+    const el=$('text');let i=0;
+    if(matchMedia('(prefers-reduced-motion:reduce)').matches){el.textContent=MESSAGE;return}
+    (function t(){el.textContent=MESSAGE.slice(0,++i);if(i<MESSAGE.length)setTimeout(t,40)})();
+  },3600);
+}
+$('btn').onclick=blow;$('cake').onclick=blow;
+$('cake').onkeydown=e=>{if(e.key==='Enter'||e.key===' ')blow()};
+</script>
+</body>
+</html>
